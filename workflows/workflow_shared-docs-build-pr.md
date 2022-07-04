@@ -16,8 +16,8 @@
 | `python` | string | <code>3.9</code> | The version of Python to install. |
 | `ansible-ref` | string | <code>stable-2.13</code> | The ref from which to install ansible, for example "stable-2.13" or "milestone". |
 | `init-dest-dir` | string |  | A directory relative to the checkout where the init process has already been run. |
-| `init-lenient` | boolean | <code>False</code> | Use the lenient option during build init. Has no effect if init-dest-dir is supplied. |
-| `init-fail-on-error` | boolean | <code>False</code> | Use the fail-on-error option during build init. Has no effect if init-dest-dir is supplied. |
+| `init-lenient` | boolean | <code>False</code> | Use the lenient option during build init. Has no effect if init-dest-dir is supplied.<br />This is only passed to the HEAD build. The BASE build always runs with `true`.<br /> |
+| `init-fail-on-error` | boolean | <code>False</code> | Use the fail-on-error option during build init. Has no effect if init-dest-dir is supplied.<br />This is only passed to the HEAD build. The BASE build always runs with `false`.<br /> |
 | `init-antsibull-docs-version` | string |  | The version of antsibull-docs to use during build init. Has no effect if init-dest-dir is supplied.<br />If not supplied, the latest version from PyPI is used. If supplied, must be a git ref from the antsibull-docs repository.<br /> |
 | `artifact-name` | string | <code>${{ github.event.repository.name }}_docs_${{ github.event.pull_request.head.sha }}</code> | The name of the artifact to upload. |
 | `diff-size-limit` | number | <code>60000</code> | The max size of the diff, past which it will be truncated. |
@@ -26,6 +26,7 @@
 | `render-diff-truncate-text` | string | <code>**The diff output was truncated because it exceeded the maximum size.**</code> | Markdown text to be used if the diff text was truncated. It will be available in the render-diff template. |
 | `render-diff` | string | ✳ _see `action.yml` for full default value_ | A template used to render the diff output as markdown. It will be interpreted as a pseudo-JavaScript template literal and the following<br />variables are available for ${var} interpolation:<br />- ${diff} -- the diff text<br />- ${truncated_msg} -- empty if the diff is not truncated, otherwise the value of render-diff-truncate-text<br /> |
 | `extra-collections` | string |  | A space separated list of additional collections to install prior to building the documentation. |
+| `provide-link-targets` | string |  | A newline separated list of link targets that should not cause reference errors. A small RST file will be created during the build which contains these labels. |
 
 <hr />
 
